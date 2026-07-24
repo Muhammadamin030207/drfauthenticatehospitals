@@ -3,23 +3,7 @@ from rest_framework.views import APIView
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework_simplejwt.tokens import RefreshToken
-from .serializers import (
-    HospitalSerializer,
-    RegisterSerializer,
-    LoginSerializer,
-    RefreshSerializer
-)
-from .models import Hospital
-
-
-class HospitalListCreateAPIView(generics.ListCreateAPIView):
-    queryset = Hospital.objects.all()
-    serializer_class = HospitalSerializer
-
-
-class HospitalDetailAPIView(generics.RetrieveUpdateDestroyAPIView):
-    queryset = Hospital.objects.all()
-    serializer_class = HospitalSerializer
+from .serializers import HospitalSerializer,RegisterSerializer,LoginSerializer,RefreshSerializer
 
 
 class RegisterAPIView(generics.CreateAPIView):

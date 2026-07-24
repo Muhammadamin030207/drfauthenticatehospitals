@@ -3,16 +3,8 @@ from rest_framework import serializers
 from django.contrib.auth import authenticate
 from rest_framework_simplejwt.tokens import RefreshToken
 from rest_framework_simplejwt.exceptions import TokenError
-from .models import Hospital
 
 User = get_user_model()
-
-
-class HospitalSerializer(serializers.ModelSerializer):
-    class Meta:
-        model = Hospital
-        fields = "__all__"
-        
 
 
 class RegisterSerializer(serializers.ModelSerializer):
